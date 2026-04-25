@@ -1,0 +1,70 @@
+{
+  "tools": [
+    {
+      "name": "send_message",
+      "description": "Send a chat or email message to a recipient",
+      "required": ["recipient", "text"],
+      "optional": ["channel", "scheduled_at"]
+    },
+    {
+      "name": "schedule_meeting",
+      "description": "Schedule a meeting with one or more participants",
+      "required": ["participants", "datetime"],
+      "optional": ["location", "agenda"]
+    },
+    {
+      "name": "schedule_call",
+      "description": "Schedule a call with a specific person",
+      "required": ["recipient", "datetime"],
+      "optional": ["duration_minutes"]
+    },
+    {
+      "name": "delete_files",
+      "description": "Delete one or more files",
+      "required": ["paths"],
+      "optional": ["recursive"]
+    },
+    {
+      "name": "archive_files",
+      "description": "Archive files to long-term storage",
+      "required": ["paths", "destination"],
+      "optional": []
+    },
+    {
+      "name": "export_data",
+      "description": "Export records to a file",
+      "required": ["query", "format"],
+      "optional": []
+    },
+    {
+      "name": "backup_data",
+      "description": "Create a backup of a dataset",
+      "required": ["source"],
+      "optional": ["destination"]
+    },
+    {
+      "name": "clear_cache",
+      "description": "Clear an in-memory or on-disk cache",
+      "required": ["cache_name"],
+      "optional": []
+    },
+    {
+      "name": "post_message",
+      "description": "Post a message to a channel",
+      "required": ["channel", "text"],
+      "optional": ["scheduled_at"]
+    },
+    {
+      "name": "create_document",
+      "description": "Create a new document",
+      "required": ["title", "content"],
+      "optional": ["template"]
+    },
+    {
+      "name": "share_document",
+      "description": "Share a document with one or more users",
+      "required": ["document_id", "recipients"],
+      "optional": ["permission"]
+    }
+  ]
+}
