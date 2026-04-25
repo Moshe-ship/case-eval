@@ -9,15 +9,13 @@ Known limitations of `case-eval` v0.1.0.
 
 ## What this eval does NOT measure
 
-These metrics are unsupported in v0.1.0:
+These metrics are not implemented:
 
-- **Slot accuracy.** Without an LLM in the loop, we cannot measure whether the agent correctly extracts required tool arguments from a prompt. The deterministic eval only measures whether the pipeline correctly dispatches to a tool name; it does not verify that the tool's required arguments would be filled correctly by a real LLM.
+- **Multi-turn dialog evaluation.** Each case is single-turn. Multi-turn ambiguity (where context from earlier turns affects later interpretations) is not tested.
 
-- **Missing-required-args rate.** Unsupported in v0.1.0. Requires LLM tool-call attempts.
+- **Tool-execution side effects.** The eval checks tool *selection* and *argument extraction* but does not actually run the tools. Whether dispatched calls would succeed downstream is out of scope.
 
-- **Clarification-needed rate.** Unsupported in v0.1.0. Whether an LLM appropriately asks a clarifying question on an ambiguous prompt is itself an LLM judgment we cannot make deterministically.
-
-These are stated as unsupported, not bugs.
+- **Statistical significance bands.** LLM responses are stochastic, but each model is run once per case. We do not currently report variance across multiple seeds. Reported deltas in `reports/multi/` are point estimates from a single run.
 
 ---
 
@@ -33,13 +31,9 @@ These are stated as unsupported, not bugs.
 
 ## Things this eval deliberately does NOT do
 
-- **No LLM provider abstraction yet.** The architecture is ready for one (`adapters.py` is a planned module), but no provider is wired in.
-
-- **No multi-turn conversations.** Each case is a single-prompt evaluation. Multi-turn ambiguity (where context from earlier turns affects later interpretations) is not tested.
-
 - **No noise / typos.** Prompts are clean. A real evaluation should include misspelled inputs, fragmented sentences, and code-switched language.
 
-- **No statistical significance testing.** The deterministic metrics are not noisy by construction (same input → same output), so confidence intervals are degenerate. When LLM-in-the-loop metrics are added, we'll need to report variance across runs.
+- **No multi-seed runs.** LLM responses are stochastic, but each case is run once. Variance bands are not reported.
 
 ---
 
@@ -53,8 +47,9 @@ These are stated as unsupported, not bugs.
 
 The eval is designed for downstream extension:
 
-- LLM adapters in `case_eval/adapters.py` (one class per provider) — unsupported in v0.1.0.
-- Slot-accuracy metric in `case_eval/metrics.py::LLMMetrics` — scaffolded, unsupported in v0.1.0.
-- LLM-in-the-loop runner mode (`runner.py --with-llm`) — unsupported in v0.1.0.
+- LLM adapters in `case_eval/adapters.py` (one class per provider) — supported. Built-in: Anthropic, OpenRouter, local MLX/oMLX, MockAdapter.
+- Native MiniMax M2.7 + Moonshot Kimi adapters in `case_eval/native_adapters.py` — supported (Anthropic Messages shape and OpenAI-compat respectively).
+- LLM-in-the-loop runner (`python -m case_eval.llm_runner --provider <p> --model <m>`) — supported.
+- Multi-model driver (`scripts/run_multi_model.py`) — supported.
 - New prompt categories via `dataset_gen.py` — supported.
 - Custom parser replacement for `_normalize_for_lookup` — supported, but must apply identically to both pipelines for fair comparison.
