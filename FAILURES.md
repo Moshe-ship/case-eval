@@ -7,17 +7,17 @@ Known limitations of `case-eval` v0.1.0.
 
 ---
 
-## What this eval does NOT yet measure
+## What this eval does NOT measure
 
-These are real gaps the deterministic-metrics version cannot address:
+These metrics are unsupported in v0.1.0:
 
 - **Slot accuracy.** Without an LLM in the loop, we cannot measure whether the agent correctly extracts required tool arguments from a prompt. The deterministic eval only measures whether the pipeline correctly dispatches to a tool name; it does not verify that the tool's required arguments would be filled correctly by a real LLM.
 
-- **Missing-required-args rate.** Same reason. Requires LLM tool-call attempts.
+- **Missing-required-args rate.** Unsupported in v0.1.0. Requires LLM tool-call attempts.
 
-- **Clarification-needed rate.** Whether an LLM appropriately asks a clarifying question on an ambiguous prompt is itself an LLM judgment we cannot make deterministically.
+- **Clarification-needed rate.** Unsupported in v0.1.0. Whether an LLM appropriately asks a clarifying question on an ambiguous prompt is itself an LLM judgment we cannot make deterministically.
 
-These are explicit roadmap items, not bugs.
+These are stated as unsupported, not bugs.
 
 ---
 
@@ -49,12 +49,12 @@ These are explicit roadmap items, not bugs.
 
 ---
 
-## How to extend
+## Extension points
 
-The eval is designed for incremental expansion:
+The eval is designed for downstream extension:
 
-- Add LLM adapters in `case_eval/adapters.py` (one class per provider).
-- Add slot-accuracy metric in `case_eval/metrics.py::LLMMetrics`.
-- Add LLM-in-the-loop runner mode (`runner.py --with-llm`).
-- Add new prompt categories by editing `dataset_gen.py`.
-- Tighten the parser by replacing `_normalize_for_lookup` with an LLM-based selector (note: this changes both pipelines, preserving fair comparison).
+- LLM adapters in `case_eval/adapters.py` (one class per provider) — unsupported in v0.1.0.
+- Slot-accuracy metric in `case_eval/metrics.py::LLMMetrics` — scaffolded, unsupported in v0.1.0.
+- LLM-in-the-loop runner mode (`runner.py --with-llm`) — unsupported in v0.1.0.
+- New prompt categories via `dataset_gen.py` — supported.
+- Custom parser replacement for `_normalize_for_lookup` — supported, but must apply identically to both pipelines for fair comparison.
